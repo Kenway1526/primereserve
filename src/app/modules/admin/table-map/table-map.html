@@ -51,7 +51,13 @@
       <div class="form-row">
         <div class="field">
           <label>Número de Mesa (ID Visual)</label>
-          <input type="number" [(ngModel)]="selectedTable.numeroMesa" class="dark-input">
+          <input type="number" 
+                [(ngModel)]="selectedTable.numeroMesa" 
+                min="1" 
+                max="30"
+                onkeypress="return event.charCode >= 48 && event.charCode <= 57 && this.value.length < 2"
+                oninput="if(this.value.length > 2) this.value = this.value.slice(0, 2); if(Number(this.value) > 30) this.value = '30';"
+                class="dark-input">
         </div>
         <div class="field">
           <label>Capacidad (Máx. 10 PAX)</label>
